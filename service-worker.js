@@ -1,4 +1,4 @@
-const CACHE_NAME = 'capacete-seco-v6';
+const CACHE_NAME = 'capacete-seco-v10';
 
 const urlsToCache = [
     './',
@@ -33,7 +33,8 @@ self.addEventListener('activate', event => {
 // Intercepta requisições: serve do cache se disponível
 self.addEventListener('fetch', event => {
     // Não intercepta requisições para o ESP32 (modo AP ou rede de casa)
-    if (event.request.url.includes('192.168.4.1') || event.request.url.includes('secador.local')) return;
+    const url = event.request.url;
+    if (url.includes('4.3.2.1') || url.includes('192.168.4.1') || url.includes('secador.local')) return;
 
     event.respondWith(
         caches.match(event.request).then(response => {

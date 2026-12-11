@@ -179,8 +179,8 @@
         Toque em <span>Conectar ao Secador</span> (seu celular fica na rede de casa, com internet).<br><br>
         <strong>Primeira vez?</strong><br>
         1. <span>Instale</span> o app no celular<br>
-        2. Conecte no Wi-Fi <span>SecadorCapacete</span><br>
-        3. Toque em <span>Conectar ao Secador</span> — lá dentro, toque em <span>Cadastrar Wi-Fi</span> e informe sua rede
+        2. Conecte no Wi-Fi do seu aparelho (começa com <span>Secador-</span>)<br>
+        3. A tela do secador abre sozinha (se não abrir, toque em <span>Conectar ao Secador</span>). Toque em <span>Cadastrar Wi-Fi</span> e informe sua rede
     </div>
 
     <details class="manual">
@@ -238,13 +238,13 @@
         // quanto no modo de configuração (1ª vez), pois o mDNS roda nos dois modos.
         function entrarNoSecador() {
             if (!chkAviso.checked) return;
-            window.location.href = "http://secador.local/";
+            window.location.href = "http://secador.local/?app=1"; // ?app=1: o secador esconde o cartão "Instale o app"
         }
 
         // Atalho caso "secador.local" não abra (ex: alguns Android na 1ª vez, em modo AP)
         function acessoDireto() {
             if (!chkAviso.checked) return;
-            window.location.href = "http://192.168.4.1/";
+            window.location.href = "http://4.3.2.1/?app=1";
         }
 
         // Lógica de instalação do PWA
